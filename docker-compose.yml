@@ -34,7 +34,7 @@ x-hardening: &hardening
 services:
   db:
     # postgres:16.15-alpine, pinned by its multi-arch index digest on 2026-10-10.
-    image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
     <<: *hardening
     # The image's own postgres user, which owns the data folder: the entrypoint then needs no
     # root (no chown, no su-exec), so no capability either. A data volume made by an earlier
@@ -257,7 +257,7 @@ services:
     profiles: ["lab"]
     # bkimminich/juice-shop v20.2.0 (released 2026-08-10), pinned by its multi-arch index digest
     # (linux/amd64 and linux/arm64) on 2026-10-16.
-    image: bkimminich/juice-shop:v20.2.0@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b
+    image: bkimminich/juice-shop:v20.4.0@sha256:9bbaecc41791f00b002bc65931cc5ff355fbdb941fa72b06558c18dace43197b
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
     # Not read-only, the one exception to the hardening above: at every start Juice Shop
